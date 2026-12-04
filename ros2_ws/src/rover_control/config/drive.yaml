@@ -1,0 +1,24 @@
+# Drive-train numbers of the rover, read by the teleop, the dashboard and the Teensy bridge.
+# firmware/teensy41/src/drive_logic.h carries the same numbers (it cannot read this file): change both
+# together. The bridge warns at start-up when the firmware reports another top speed or track.
+#
+# If the package rover_description (robot model and simulation) is installed in the same workspace, its
+# config/drive.yaml is read instead of this file, so that model, simulation and teleop agree.
+
+motor:                       # Rhino RMCS-2077: 24 V, IG52 planetary 1:47, no encoder
+  speed_rpm: 60.0            # output shaft speed at 24 V
+  rated_torque: 15.7         # N*m (160 kg*cm) continuous
+  peak_torque: 19.6          # N*m (200 kg*cm) gearbox limit; stall (380 kg*cm) must never be reached
+
+# Skid steer. The wheelbase (1.088 m) is longer than the track (0.768 m), so the tyres must scrub sideways
+# to turn and the rover yaws slower than an ideal differential drive of the same track:
+#     yaw_rate = (v_right - v_left) / track_effective
+# For four rigid wheels and plain sliding friction track_effective = track * (1 + (wheelbase/track)^2)
+# = 0.768 * 3.0. The real value depends on the ground and the tyres: measure it with the spin test in the
+# README, then update track_effective and max_angular here and TRACK_EFFECTIVE in the firmware.
+track_effective: 2.31        # m
+
+max_linear: 0.817            # m/s    full motor speed (60 rpm) on wheels of 0.130 m radius
+max_angular: 0.70            # rad/s  2 * max_linear / track_effective: spin on the spot at full motor speed
+max_linear_accel: 1.0        # m/s^2
+max_angular_accel: 1.5       # rad/s^2

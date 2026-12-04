@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rover_control</name>
+  <version>0.1.0</version>
+  <description>Keyboard teleoperation with camera picture, a telemetry dashboard, the USB serial bridge to the Teensy 4.1 motor controller and a webcam publisher.</description>
+  <maintainer email="todo@example.com">Rover team</maintainer>
+  <license>TODO: License declaration</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-pyqt5</exec_depend>
+  <!-- Used when installed, not required: rover_description (robot model and the shared drive.yaml), and with
+       it robot_state_publisher, joint_state_publisher and xacro. Without them hardware.launch.py starts the
+       bridge and the webcam only, and the drive limits come from this package's config/drive.yaml. -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

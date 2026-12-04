@@ -1,0 +1,16 @@
+# PlatformIO build output and editor files
+.pio/
+.vscode/
+
+# programs built by firmware/teensy41/host_test/run_tests.sh
+firmware/teensy41/host_test/test_drive_logic
+firmware/teensy41/host_test/sim_teensy
+
+# colcon output (rebuild with: cd ros2_ws && colcon build --symlink-install)
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+__pycache__/
+*.pyc
+.pytest_cache/
