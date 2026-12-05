@@ -260,18 +260,6 @@ To add a panel, write a class with `paint(canvas, rect, telemetry)` in `panels/`
 `LAYOUT`. Driving, arming and the link belong to the teleop node (`teleop_key.py`), so the dashboard and
 the small window behave the same.
 
-### The small driving window
-
-![Small driving window](docs/teleop_window.png)
-
-```bash
-source /opt/ros/humble/setup.bash && source ~/Rover_Motor_Driver/ros2_ws/install/setup.bash && ros2 run rover_control teleop_key
-```
-
-Arrow keys drive, `R` arms, Space disarms. It uses the same arming and the same link as the dashboard.
-Without a display or without `python3-pyqt5` it reads the keys in the terminal instead
-(`--ros-args -p ui:=terminal` asks for that).
-
 ## First run on the rover
 
 Do steps 1 to 3 with the wheels off the ground, `MAX_DUTY = 0.3` in `src/drive_logic.h` and
