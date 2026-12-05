@@ -1,4 +1,4 @@
-"""The lines that travel between the Teensy, the bridge and the driving window, as data. No ROS in this file.
+"""The lines that travel between the Teensy, the bridge and the dashboard, as data. No ROS in this file.
 
 On the topic teensy/status there are two kinds of line that matter to the window:
 

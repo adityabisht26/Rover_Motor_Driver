@@ -4,7 +4,7 @@ Two parts that work together:
 
 - **Firmware for the Teensy 4.1** that drives the rover's four wheel motors. C++, built with PlatformIO.
 - **`rover_control`**, a ROS 2 package for the computer side, in Python: the VYOMI telemetry dashboard for
-  driving the rover, a small driving window, the USB serial bridge to the Teensy and a webcam publisher.
+  driving the rover, the USB serial bridge to the Teensy and a webcam publisher.
 
 ![Telemetry dashboard](docs/dashboard.png)
 
@@ -22,7 +22,7 @@ in place of the webcam.
 | --- | --- |
 | [firmware/teensy41/src](firmware/teensy41/src) | `drive_logic.h`: protocol, arming rules, drive maths, no Arduino code. `main.cpp`: pins, PWM, serial port |
 | [firmware/teensy41/host_test](firmware/teensy41/host_test) | Tests of `drive_logic.h` on the PC, and a simulated Teensy to practise with |
-| [ros2_ws/src/rover_control](ros2_ws/src/rover_control) | The ROS 2 package: dashboard, driving window, bridge, webcam publisher, launch file, tests |
+| [ros2_ws/src/rover_control](ros2_ws/src/rover_control) | The ROS 2 package: dashboard, bridge, webcam publisher, launch file, tests |
 | [ros2_ws/src/rover_control/config/drive.yaml](ros2_ws/src/rover_control/config/drive.yaml) | Top speed, track and acceleration limits of the rover. The firmware carries the same numbers |
 | [docs](docs) | The pictures of this page |
 
@@ -249,7 +249,7 @@ In [ros2_ws/src/rover_control/rover_control/dashboard](ros2_ws/src/rover_control
 
 | File | Content |
 | --- | --- |
-| `model.py` | everything that is shown, as plain words and numbers read from the teleop node. No Qt, no ROS |
+| `model.py` | everything that is shown, as plain words and numbers read from the drive node. No Qt, no ROS |
 | `smooth.py` | numbers that glide to their target, so that ten status lines a second become 60 smooth pictures |
 | `theme.py` | all colours and type sizes |
 | `canvas.py` | the drawing strokes the panels share: text, badge, bar, rule |
@@ -257,8 +257,8 @@ In [ros2_ws/src/rover_control/rover_control/dashboard](ros2_ws/src/rover_control
 | `window.py` | the window, the keys, and `LAYOUT`: which panel goes where, with and without the camera |
 
 To add a panel, write a class with `paint(canvas, rect, telemetry)` in `panels/` and give it a line in
-`LAYOUT`. Driving, arming and the link belong to the teleop node (`teleop_key.py`), so the dashboard and
-the small window behave the same.
+`LAYOUT`. Driving, arming and the link are not in these files: they belong to the node that starts the
+dashboard ([drive_node.py](ros2_ws/src/rover_control/rover_control/drive_node.py)).
 
 ## First run on the rover
 
@@ -301,7 +301,7 @@ On a laptop, 5 December 2026, with the files of this repository built by themsel
 - `run_tests.sh`: 83 checks pass, compiled with the address and undefined-behaviour sanitisers. They cover
   mixing, turn priority, ramps, the dead band, arming and its refusal, both time-outs, immediate disarm,
   bad lines, the heartbeat and its answer, target and command age, a wrapping clock and buffer limits.
-- `rover_control`: 71 unit tests pass:
+- `rover_control`: 65 unit tests pass:
   `source /opt/ros/humble/setup.bash && source ~/Rover_Motor_Driver/ros2_ws/install/setup.bash && cd ~/Rover_Motor_Driver/ros2_ws/src/rover_control && python3 -m pytest test`
 - The dashboard, drawn off-screen and driven by a test program through its own key handlers, with
   `hardware.launch.py` connected to the simulated Teensy and a synthetic camera picture: 18 of 18 checks.
@@ -309,7 +309,8 @@ On a laptop, 5 December 2026, with the files of this repository built by themsel
   slower). `W` held while disarmed drives nothing. `R` with `W` held does not arm. Armed, output and
   target rise together to 100 % and 0.817 m/s. Space with a key held disarms at once. `F` stops and
   restarts the pictures. With the bridge killed while driving, the dashboard shows `LINK LOST` and is
-  disarmed. 62 pictures per second were drawn.
+  disarmed. 62 pictures per second were drawn. Repeated on the present code with the bridge started by
+  itself and without the camera picture: 13 of 13 checks.
 
 **Not tested:** anything on a real Teensy, motor driver or rover. The pins, the PWM and the loop guard
 have not run on hardware; only the logic has, on the PC. The round trip of the heartbeat has been measured

@@ -1,6 +1,6 @@
 """What the dashboard shows, as plain words and numbers. No Qt and no ROS in this file.
 
-snapshot() reads the teleop node once per picture and returns a Telemetry. The panels only ever see that,
+snapshot() reads the drive node once per picture and returns a Telemetry. The panels only ever see that,
 so a panel can be tested, or shown with made-up values, without a rover.
 """
 import collections
@@ -104,13 +104,13 @@ def link_state(bridge_live, link, teensy_live, seen_before=False):
 
 
 def snapshot(node, held, now, key_time=None, title='VYOMI'):
-    """Everything the panels show, read from the teleop node at the time `now` (time.monotonic())."""
+    """Everything the panels show, read from the drive node at the time `now` (time.monotonic())."""
     live = node.teensy_live()
     bridge = node.bridge_live()
     status = node.status if live else None
     report = node.report if bridge else None
     link, level, transport = link_state(bridge, report.link if report else None, live, node.status is not None)
-    asked_left, asked_right = node.motors()             # what the teleop's own command asks of each side
+    asked_left, asked_right = node.motors()             # what the node's own command asks of each side
     if status is not None:
         left, right = status.left, status.right
         target_left, target_right = status.target_left, status.target_right

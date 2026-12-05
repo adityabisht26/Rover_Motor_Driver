@@ -1,4 +1,4 @@
-"""The newest picture of a camera topic, for the driving window. No Qt in this file.
+"""The newest picture of a camera topic, for the dashboard. No Qt in this file.
 
 The topic may carry sensor_msgs/CompressedImage (JPEG, as rover_control/webcam_stream publishes it) or
 sensor_msgs/Image (as the simulated camera does). Which of the two, and whether it is sent reliably or best

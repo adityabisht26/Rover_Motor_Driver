@@ -2,7 +2,7 @@
 when the package rover_description is installed.
 
     ros2 launch rover_control hardware.launch.py port:=/dev/ttyACM0
-    ros2 launch rover_control hardware.launch.py webcam:=true          # also publish the webcam for the teleop
+    ros2 launch rover_control hardware.launch.py webcam:=true          # also publish the webcam for the dashboard
     ros2 run rover_control dashboard                                   # in a second terminal
 
 The lidar and camera drivers are started separately (see the README).
@@ -37,7 +37,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('port', default_value='/dev/ttyACM0', description='Teensy USB serial port'),
         DeclareLaunchArgument('webcam', default_value='false',
-                              description='true: publish the webcam picture for the driving window'),
+                              description='true: publish the webcam picture for the dashboard'),
         DeclareLaunchArgument('webcam_device', default_value='auto',
                               description='auto (first camera that is not a RealSense) or a path like /dev/video6'),
         *robot_model(),

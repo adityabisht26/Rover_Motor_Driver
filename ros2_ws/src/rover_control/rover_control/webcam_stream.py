@@ -1,4 +1,4 @@
-"""Publish a USB webcam as JPEG pictures for the driving window.
+"""Publish a USB webcam as JPEG pictures for the dashboard.
 
     ros2 run rover_control webcam_stream
     ros2 run rover_control webcam_stream --ros-args -p device:=/dev/video6

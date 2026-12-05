@@ -1,9 +1,9 @@
-# Drive-train numbers of the rover, read by the teleop, the dashboard and the Teensy bridge.
+# Drive-train numbers of the rover, read by the dashboard and the Teensy bridge.
 # firmware/teensy41/src/drive_logic.h carries the same numbers (it cannot read this file): change both
 # together. The bridge warns at start-up when the firmware reports another top speed or track.
 #
 # If the package rover_description (robot model and simulation) is installed in the same workspace, its
-# config/drive.yaml is read instead of this file, so that model, simulation and teleop agree.
+# config/drive.yaml is read instead of this file, so that model, simulation and dashboard agree.
 
 motor:                       # Rhino RMCS-2077: 24 V, IG52 planetary 1:47, no encoder
   speed_rpm: 60.0            # output shaft speed at 24 V

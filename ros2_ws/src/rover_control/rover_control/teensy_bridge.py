@@ -13,7 +13,7 @@ The bridge sends the Teensy a heartbeat five times a second and times how long t
 trip is in the "B" line. What the Teensy sends is read in a thread of its own, so that it is stamped when it
 arrives and not when the next timer tick comes round. The Teensy stops the motors by itself when it
 gets no drive command for 0.5 s and disarms when it hears nothing at all for 2 s, so a crashed PC, a pulled
-cable or a closed teleop terminal all end with a standing rover that has to be armed again. The bridge
+cable or a closed dashboard all end with a standing rover that has to be armed again. The bridge
 disarms the Teensy when it is closed.
 """
 import fcntl

@@ -3,7 +3,7 @@
     paint(canvas, rect, telemetry)
 
 which draws the panel into `rect`. A panel keeps what it needs between two pictures (the numbers it eases,
-the phase of an animation) and nothing else; it never reads the teleop node and never looks at another panel.
+the phase of an animation) and nothing else; it never reads the drive node and never looks at another panel.
 """
 from rover_control.dashboard.panels.camera import CameraPanel
 from rover_control.dashboard.panels.command import CommandPanel

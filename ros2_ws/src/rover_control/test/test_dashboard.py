@@ -10,7 +10,7 @@ from rover_control.dashboard.smooth import Eased, History, Pulse, blend
 
 def node(status=None, status_age=0.05, report=None, bridge=True, armed=False, top=1.0, asked=(0.0, 0.0),
          notice=('', -1e9), now=100.0):
-    """A stand-in for the teleop node, as snapshot() reads it."""
+    """A stand-in for the drive node, as snapshot() reads it."""
     live = status is not None and status_age < tl.ALIVE_S
     return types.SimpleNamespace(
         status=status, status_time=now - status_age, report=report, notice=notice,

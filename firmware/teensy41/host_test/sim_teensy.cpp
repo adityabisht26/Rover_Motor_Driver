@@ -1,5 +1,5 @@
 // A stand-in for the Teensy on the PC: the firmware's real logic (src/drive_logic.h) behind a pseudo serial
-// port. No pins and no motors; it is for trying the bridge and the driving window without the rover.
+// port. No pins and no motors; it is for trying the bridge and the dashboard without the rover.
 //
 //     ./run_tests.sh                    builds it
 //     ./sim_teensy                      prints the port to use, e.g. /dev/pts/7

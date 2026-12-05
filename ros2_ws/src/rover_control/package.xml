@@ -3,13 +3,12 @@
 <package format="3">
   <name>rover_control</name>
   <version>0.1.0</version>
-  <description>Keyboard teleoperation with camera picture, a telemetry dashboard, the USB serial bridge to the Teensy 4.1 motor controller and a webcam publisher.</description>
+  <description>The telemetry dashboard for driving the rover, the USB serial bridge to the Teensy 4.1 motor controller and a webcam publisher.</description>
   <maintainer email="todo@example.com">Rover team</maintainer>
   <license>TODO: License declaration</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
-  <exec_depend>nav_msgs</exec_depend>
   <exec_depend>std_msgs</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>python3-numpy</exec_depend>

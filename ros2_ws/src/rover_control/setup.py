@@ -18,14 +18,13 @@ setup(
     zip_safe=True,
     maintainer='Rover team',
     maintainer_email='todo@example.com',
-    description='Keyboard teleoperation with camera picture, a telemetry dashboard, the USB serial bridge to '
-                'the Teensy 4.1 motor controller and a webcam publisher.',
+    description='The telemetry dashboard for driving the rover, the USB serial bridge to the Teensy 4.1 '
+                'motor controller and a webcam publisher.',
     license='TODO: License declaration',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'teleop_key = rover_control.teleop_key:main',
-            'dashboard = rover_control.teleop_key:dashboard',
+            'dashboard = rover_control.drive_node:main',
             'teensy_bridge = rover_control.teensy_bridge:main',
             'webcam_stream = rover_control.webcam_stream:main',
         ],

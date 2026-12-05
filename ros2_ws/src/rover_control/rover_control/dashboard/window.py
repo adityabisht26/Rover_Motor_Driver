@@ -4,6 +4,7 @@ Everything is drawn on a surface of 1280 x 720 units that is scaled to the windo
 the same small, large or full screen.
 """
 import collections
+import os
 import signal
 import sys
 import time
@@ -16,7 +17,6 @@ from PyQt5.QtWidgets import QApplication, QWidget
 from rover_control.dashboard import model, panels, theme
 from rover_control.dashboard.canvas import Canvas, View
 from rover_control.dashboard.smooth import Eased, blend
-from rover_control.teleop_window import clean_snap_environment
 from rover_control.video_feed import VideoFeed
 
 WIDTH, HEIGHT = theme.SURFACE
@@ -176,6 +176,18 @@ class DashboardWindow(QWidget):
             self.overlay = self.make_overlay()
         painter.drawPixmap(0, 0, self.overlay)
         painter.end()
+
+
+def clean_snap_environment():
+    """A terminal inside a snap-packaged editor (VS Code from the Snap Store) carries the snap's own GTK
+    paths, which make Qt programs abort at start-up. Drop them for this process."""
+    for name in ('GSETTINGS_SCHEMA_DIR', 'GTK_PATH', 'GTK_EXE_PREFIX', 'GIO_MODULE_DIR',
+                 'GDK_PIXBUF_MODULE_FILE', 'GDK_PIXBUF_MODULEDIR', 'GTK_IM_MODULE_FILE', 'LOCPATH'):
+        if '/snap/' in os.environ.get(name, ''):
+            del os.environ[name]
+    original = os.environ.get('XDG_DATA_DIRS_VSCODE_SNAP_ORIG')
+    if original and '/snap/' in os.environ.get('XDG_DATA_DIRS', ''):
+        os.environ['XDG_DATA_DIRS'] = original
 
 
 def run_window(node):

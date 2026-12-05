@@ -1,12 +1,11 @@
-"""The vehicle model behind teleop_key and the terminal's held-key logic (no ROS needed)."""
+"""The vehicle model behind the dashboard's drive node (no ROS needed)."""
 import os
 import random
 
 import pytest
 
 from rover_control.drive_limits import DriveLimits
-from rover_control.teleop_key import DRIVE_KEYS, keys_from
-from rover_control.vehicle import Controls, HeldKeys, Vehicle
+from rover_control.vehicle import Controls, Vehicle
 
 HERE = os.path.dirname(__file__)                # the model package's file if it is beside this one, else our own
 DRIVE_FILE = next(path for path in (os.path.join(HERE, '..', '..', 'rover_description', 'config', 'drive.yaml'),
@@ -125,73 +124,7 @@ def test_every_command_fits_the_motors(limits):
             assert abs(v) + abs(w) * limits.track_effective / 2.0 <= allowed * 1.011
 
 
-# ---------------------------------------------------------------------------- keys in a terminal
-def type_held(keys, names, start, seconds, delay=0.5, interval=0.033):
-    """The events a terminal sends for a key held down: one press, a pause, then the repeat."""
-    keys.press(names, start)
-    t = start + delay
-    while t < start + seconds:
-        keys.press(names, t)
-        t += interval
-    return t - interval if seconds > delay else start
-
-
-def test_a_held_key_is_down_until_shortly_after_it_is_let_go():
-    keys = HeldKeys(repeat_delay=0.75, release_gap=0.25)
-    last = type_held(keys, ('forward',), 0.0, 3.0)
-    assert keys.held(0.3) == {'forward'}            # before the terminal starts repeating
-    assert keys.held(2.9) == {'forward'}
-    assert keys.held(last + 0.2) == {'forward'}
-    assert keys.held(last + 0.3) == set()
-
-
-def test_a_tap_is_a_short_push():
-    keys = HeldKeys(repeat_delay=0.75)
-    keys.press(('forward',), 10.0)
-    assert keys.held(10.7) == {'forward'}
-    assert keys.held(10.8) == set()
-
-
-def test_a_steering_key_keeps_the_throttle_down():
-    keys = HeldKeys()
-    type_held(keys, ('forward',), 0.0, 2.0)
-    last = type_held(keys, ('left',), 2.0, 2.0)     # only the last key pressed repeats
-    assert keys.held(3.9) == {'forward', 'left'}
-    assert keys.held(last + 0.3) == set()
-
-
-def test_nothing_else_is_kept_down_by_another_key():
-    keys = HeldKeys()
-    type_held(keys, ('left',), 0.0, 2.0)
-    type_held(keys, ('forward',), 2.0, 3.0)         # steering was let go: straight ahead
-    assert keys.held(4.5) == {'forward'}
-    type_held(keys, ('forward', 'boost'), 5.0, 1.0)
-    type_held(keys, ('left',), 6.0, 2.0)
-    assert keys.held(7.9) == {'forward', 'left'}    # the boost is not carried along
-
-
-def test_pressing_the_opposite_key_lets_go():
-    keys = HeldKeys()
-    keys.press(('forward', 'left'), 0.0)
-    keys.press(('reverse',), 0.1)
-    assert keys.held(0.2) == {'reverse', 'left'}
-    keys.press(('right',), 0.3)
-    assert keys.held(0.35) == {'reverse', 'right'}
-
-
-def test_a_settings_key_does_not_interrupt():
-    keys = HeldKeys()
-    last = type_held(keys, ('forward',), 0.0, 2.0)
-    keys.press((), last + 0.1)                      # e.g. "5" for the top speed
-    assert keys.held(last + 0.7) == {'forward'}
-    assert keys.held(last + 1.0) == set()
-
-
-def test_keys():
-    assert keys_from('\x1b[A\x1b[B\x1b[C\x1b[D') == ['w', 's', 'd', 'a']
-    assert keys_from('\x1b[1;2A\x1bOB') == ['W', 's']            # Shift + up, and the other arrow encoding
-    assert keys_from('W q\x1b') == ['W', ' ', 'q']
-    assert keys_from('\x1b[3~5') == ['5']                         # some other escape sequence, then a key
-    assert DRIVE_KEYS['q'] == ('forward', 'left') and ' ' not in DRIVE_KEYS
+# ---------------------------------------------------------------------------- keys
+def test_keys_become_throttle_and_steering():
     assert Controls.from_keys({'forward', 'right'}).steer == -1
     assert Controls.from_keys({'forward', 'reverse'}).throttle == 0
